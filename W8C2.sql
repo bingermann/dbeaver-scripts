@@ -52,3 +52,10 @@ select 1000 + 1000 * 500 as Larger_Outer,
 
 -- Smaller is better to have outside, larger on inside
 
+----------------------------------------
+
+-- Alternative for data entry k* in an index
+
+-- Alt1 is where k* holds the data 
+-- Alt2 is where k* is a pointer to teh data
+-- Alt3 is where k* stores one or more pointer(s) to data
