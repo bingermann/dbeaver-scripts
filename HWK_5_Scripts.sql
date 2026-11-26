@@ -38,11 +38,11 @@ from agent a, securityclearance s
 where a.clearance_id = s.sc_id;
 
 -- a)
-	select relname, 
-		   relpages, 
-		   reltuples
-	from   pg_class
-	where  relname in ('agent', 'securityclearance')
+	select   relname, 
+		     relpages, 
+		     reltuples
+	from     pg_class
+	where    relname in ('agent', 'securityclearance')
 	order by relname;
 
 -- b)
