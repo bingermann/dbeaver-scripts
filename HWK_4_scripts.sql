@@ -75,3 +75,4 @@ create table albumgenrerel (title text,
 							primary key (title, band_name, genre_name),
 							foreign key (title, band_name) references albums(title, band_name),
 							foreign key (genre_name) references Genres(genre));
+
