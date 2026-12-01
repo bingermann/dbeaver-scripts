@@ -32,11 +32,12 @@ where  salary < 92000;
 --	table. (For instance, the 50th percentile value is the smallest number, n 
 --	such that 50% of the rows have salary value less than or equal to n.)
 
-select 	percentile_cont(0.25) within group (order by salary) as "25%",
-	   	percentile_cont(0.50) within group (order by salary) as "50%",
-	   	percentile_cont(0.75) within group (order by salary) as "75%"
+select 	percentile_disc(0.25) within group (order by salary) as "25%",
+	   	percentile_disc(0.50) within group (order by salary) as "50%",
+	   	percentile_disc(0.75) within group (order by salary) as "75%"
 from 	agent;
 
+select * from agent where salary = 89643;
 -- Question 5
 --	Give an estimate of the number of rows in agent with salary < 92000, 
 --	assuming a uniform distribution in each quartile determined in 

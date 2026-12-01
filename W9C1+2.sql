@@ -56,6 +56,10 @@
 
 -- Total # passes = 1(Pass 0) + log base2 (# pages)
 
+
+-------------------------------------------------------------------
+
+
 ----- External Merge Sort -----
 -- Merge sort with more buffers
 -- Merge can be completed faster
@@ -73,10 +77,33 @@
 -- joining, you could just merge it WHILE joining, skipping
 -- one round of writing to the disk
 
+-- This optimized algorithm will cost:
+--	2M to sort A
+-- 	2N to sort B
+-- 	M+N to merge and join
+-- Total is 3(M+N)
 
+-- M = 1000      N = 500      BP = 50
+-- sqrt(M) = sqrt(1000) = 31.56... < BP(50)
+-- 3*(1000+500) = 4,500 I/Os
 
+---------- Hash Join ----------
+-- Has join works best when only one relation fits in memory
+-- (The other is too large to fit)
 
+-- First we build a hash table on the join attribute 
+-- from the table that fits in memory
+-- The hash value becomes the key
+-- Hash tables has complexity O(1)
 
+-- Second, take the join attribute from B, hash it, then 
+-- probe the has table made on A
+
+-- Simple case is M+N
+--	Requires M <= BP OR N <= BP
+
+-- Harder Case cost is 3(M+N)
+--	Requires sqrt(M) <= BP OR sqrt(N) <= BP
 
 
 
